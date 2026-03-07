@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Findings &amp; Report Builder - Insight AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<script src="https://unpkg.com/@phosphor-icons/web"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1111d4",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101022",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings:
+            'FILL' 0,
+            'wght' 400,
+            'GRAD' 0,
+            'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings:
+            'FILL' 1,
+            'wght' 400,
+            'GRAD' 0,
+            'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen antialiased">
+<div class="relative flex h-auto min-h-screen w-full flex-col bg-background-light dark:bg-background-dark group/design-root overflow-x-hidden">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-slate-800 px-6 py-3 bg-white dark:bg-slate-900 sticky top-0 z-10">
+<div class="flex items-center gap-4 text-slate-900 dark:text-slate-100">
+<div class="size-6 text-primary">
+<svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M39.5563 34.1455V13.8546C39.5563 15.708 36.8773 17.3437 32.7927 18.3189C30.2914 18.916 27.263 19.2655 24 19.2655C20.737 19.2655 17.7086 18.916 15.2073 18.3189C11.1227 17.3437 8.44365 15.708 8.44365 13.8546V34.1455C8.44365 35.9988 11.1227 37.6346 15.2073 38.6098C17.7086 39.2069 20.737 39.5564 24 39.5564C27.263 39.5564 30.2914 39.2069 32.7927 38.6098C36.8773 37.6346 39.5563 35.9988 39.5563 34.1455Z" fill="currentColor"></path>
+<path clip-rule="evenodd" d="M10.4485 13.8519C10.4749 13.9271 10.6203 14.246 11.379 14.7361C12.298 15.3298 13.7492 15.9145 15.6717 16.3735C18.0007 16.9296 20.8712 17.2655 24 17.2655C27.1288 17.2655 29.9993 16.9296 32.3283 16.3735C34.2508 15.9145 35.702 15.3298 36.621 14.7361C37.3796 14.246 37.5251 13.9271 37.5515 13.8519C37.5287 13.7876 37.4333 13.5973 37.0635 13.2931C36.5266 12.8516 35.6288 12.3647 34.343 11.9175C31.79 11.0295 28.1333 10.4437 24 10.4437C19.8667 10.4437 16.2099 11.0295 13.657 11.9175C12.3712 12.3647 11.4734 12.8516 10.9365 13.2931C10.5667 13.5973 10.4713 13.7876 10.4485 13.8519ZM37.5563 18.7877C36.3176 19.3925 34.8502 19.8839 33.2571 20.2642C30.5836 20.9025 27.3973 21.2655 24 21.2655C20.6027 21.2655 17.4164 20.9025 14.7429 20.2642C13.1498 19.8839 11.6824 19.3925 10.4436 18.7877V34.1275C10.4515 34.1545 10.5427 34.4867 11.379 35.027C12.298 35.6207 13.7492 36.2054 15.6717 36.6644C18.0007 37.2205 20.8712 37.5564 24 37.5564C27.1288 37.5564 29.9993 37.2205 32.3283 36.6644C34.2508 36.2054 35.702 35.6207 36.621 35.027C37.4573 34.4867 37.5485 34.1546 37.5563 34.1275V18.7877ZM41.5563 13.8546V34.1455C41.5563 36.1078 40.158 37.5042 38.7915 38.3869C37.3498 39.3182 35.4192 40.0389 33.2571 40.5551C30.5836 41.1934 27.3973 41.5564 24 41.5564C20.6027 41.5564 17.4164 41.1934 14.7429 40.5551C12.5808 40.0389 10.6502 39.3182 9.20848 38.3869C7.84205 37.5042 6.44365 36.1078 6.44365 34.1455L6.44365 13.8546C6.44365 12.2684 7.37223 11.0454 8.39581 10.2036C9.43325 9.3505 10.8137 8.67141 12.343 8.13948C15.4203 7.06909 19.5418 6.44366 24 6.44366C28.4582 6.44366 32.5797 7.06909 35.657 8.13948C37.1863 8.67141 38.5667 9.3505 39.6042 10.2036C40.6278 11.0454 41.5563 12.2684 41.5563 13.8546Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h2 class="text-slate-900 dark:text-slate-100 text-lg font-bold leading-tight tracking-[-0.015em]">Insight AI</h2>
+</div>
+<div class="flex flex-1 justify-end gap-8">
+<div class="flex items-center gap-9">
+<a class="text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary transition-colors text-sm font-medium leading-normal" href="#">Dashboard</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary transition-colors text-sm font-medium leading-normal" href="#">Projects</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary transition-colors text-sm font-medium leading-normal" href="#">Data Room</a>
+<a class="text-primary dark:text-primary text-sm font-bold leading-normal border-b-2 border-primary py-4 -mb-[18px]" href="#">Reports</a>
+</div>
+<div class="flex gap-2">
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-lg h-9 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-primary/90 transition-colors">
+<i class="ph ph-export text-lg"></i>
+<span class="truncate">Export PDF</span>
+</button>
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-lg h-9 px-4 bg-slate-200 dark:bg-slate-800 text-slate-900 dark:text-slate-100 text-sm font-bold leading-normal tracking-[0.015em] hover:bg-slate-300 dark:hover:bg-slate-700 transition-colors">
+<i class="ph ph-share-network text-lg"></i>
+<span class="truncate">Share</span>
+</button>
+<button class="flex cursor-pointer items-center justify-center overflow-hidden rounded-lg h-9 w-9 bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 transition-colors">
+<i class="ph ph-bell text-xl"></i>
+</button>
+<button class="flex cursor-pointer items-center justify-center overflow-hidden rounded-full h-9 w-9 bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 transition-colors">
+<i class="ph ph-user-circle text-xl"></i>
+</button>
+</div>
+</div>
+</header>
+<div class="flex flex-1 overflow-hidden">
+<aside class="w-64 flex flex-col border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-y-auto">
+<div class="p-4 border-b border-slate-200 dark:border-slate-800">
+<h3 class="text-sm font-bold text-slate-900 dark:text-slate-100 uppercase tracking-wider">Building Blocks</h3>
+</div>
+<div class="flex flex-col gap-2 p-3">
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 cursor-grab text-slate-700 dark:text-slate-300 transition-colors">
+<i class="ph ph-text-h-one text-slate-500 text-xl"></i>
+<span class="text-sm font-medium">Heading</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 cursor-grab text-slate-700 dark:text-slate-300 transition-colors">
+<i class="ph ph-text-align-left text-slate-500 text-xl"></i>
+<span class="text-sm font-medium">Text Block</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 cursor-grab text-slate-700 dark:text-slate-300 transition-colors">
+<i class="ph ph-chart-bar text-slate-500 text-xl"></i>
+<span class="text-sm font-medium">Data Chart</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 cursor-grab text-slate-700 dark:text-slate-300 transition-colors">
+<i class="ph ph-table text-slate-500 text-xl"></i>
+<span class="text-sm font-medium">Financial Table</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 cursor-grab text-slate-700 dark:text-slate-300 transition-colors">
+<i class="ph ph-quotes text-slate-500 text-xl"></i>
+<span class="text-sm font-medium">Key Insight Pullquote</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 cursor-grab text-slate-700 dark:text-slate-300 transition-colors">
+<i class="ph ph-image text-slate-500 text-xl"></i>
+<span class="text-sm font-medium">Image/Diagram</span>
+</div>
+</div>
+</aside>
+<main class="flex-1 flex justify-center overflow-y-auto bg-background-light dark:bg-background-dark p-8">
+<div class="max-w-[800px] w-full flex flex-col gap-6">
+<div class="flex flex-col gap-4 mb-4">
+<div class="flex justify-between items-start">
+<div>
+<h1 class="text-slate-900 dark:text-slate-100 text-4xl font-bold leading-tight outline-none focus:ring-2 focus:ring-primary/50 rounded px-2 -ml-2" contenteditable="true">Commercial Due Diligence: TechCo Inc.</h1>
+<p class="text-slate-500 dark:text-slate-400 text-sm mt-2 flex items-center gap-2">
+<i class="ph ph-calendar-blank text-base"></i>
+                                    Last edited 10 mins ago by Sarah Jenkins
+                                </p>
+</div>
+<div class="flex gap-2 bg-white dark:bg-slate-900 rounded-lg p-1 border border-slate-200 dark:border-slate-800 shadow-sm">
+<button class="px-3 py-1.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-slate-100 text-xs font-semibold">Edit Mode</button>
+<button class="px-3 py-1.5 rounded-md text-slate-500 hover:text-slate-900 dark:hover:text-slate-100 text-xs font-semibold">Preview</button>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 min-h-[800px] p-10 flex flex-col gap-8">
+<div class="group relative flex items-start gap-4 p-2 -ml-12 hover:bg-slate-50 dark:hover:bg-slate-800/50 rounded-lg transition-colors">
+<div class="opacity-0 group-hover:opacity-100 flex flex-col items-center gap-1 mt-1 cursor-grab text-slate-400 hover:text-primary transition-opacity">
+<i class="ph ph-dots-six-vertical text-xl"></i>
+</div>
+<div class="flex-1 border-l-2 border-transparent group-hover:border-primary pl-4">
+<h2 class="text-2xl font-bold text-slate-900 dark:text-slate-100 outline-none" contenteditable="true">1. Executive Summary &amp; Market Sizing</h2>
+</div>
+</div>
+<div class="group relative flex items-start gap-4 p-2 -ml-12 hover:bg-slate-50 dark:hover:bg-slate-800/50 rounded-lg transition-colors">
+<div class="opacity-0 group-hover:opacity-100 flex flex-col items-center gap-1 mt-1 cursor-grab text-slate-400 hover:text-primary transition-opacity">
+<i class="ph ph-dots-six-vertical text-xl"></i>
+</div>
+<div class="flex-1 border-l-2 border-transparent group-hover:border-primary pl-4">
+<p class="text-slate-700 dark:text-slate-300 leading-relaxed outline-none" contenteditable="true">
+                                    TechCo operates in a rapidly expanding Total Addressable Market (TAM), projected to grow at a CAGR of 18.5% through 2028. This growth is heavily supported by accelerating enterprise AI adoption and the migration to cloud-native architectures.
+                                </p>
+<div class="mt-2 inline-flex items-center gap-1.5 px-2 py-1 rounded bg-indigo-50 dark:bg-indigo-900/30 text-primary dark:text-indigo-300 text-xs font-medium border border-indigo-100 dark:border-indigo-800/50">
+<i class="ph ph-link text-sm"></i>
+                                    Source: Gartner Enterprise IT Spending Report 2024
+                                </div>
+</div>
+</div>
+<div class="group relative flex items-start gap-4 p-2 -ml-12 hover:bg-slate-50 dark:hover:bg-slate-800/50 rounded-lg transition-colors">
+<div class="opacity-0 group-hover:opacity-100 flex flex-col items-center gap-1 mt-1 cursor-grab text-slate-400 hover:text-primary transition-opacity">
+<i class="ph ph-dots-six-vertical text-xl"></i>
+</div>
+<div class="flex-1 border-l-2 border-transparent group-hover:border-primary pl-4 relative">
+<div class="absolute -right-2 top-2 w-3 h-3 rounded-full bg-amber-500 shadow-[0_0_0_4px_rgba(245,158,11,0.2)]"></div>
+<div class="bg-cover bg-center flex flex-col items-stretch justify-end rounded-lg pt-[180px] overflow-hidden border border-slate-200 dark:border-slate-800 ring-2 ring-amber-500 ring-offset-2 ring-offset-white dark:ring-offset-slate-900" data-alt="Bar chart showing market growth projections" style='background-image: linear-gradient(0deg, rgba(15, 23, 42, 0.8) 0%, rgba(15, 23, 42, 0) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuBLkDYbF2QvNOqZ5GHxYL2x8Xhl0wjmN48AzV-CHbTMvXCV4KPpNzzmxWmNX-K523m10Podyc34kYSKAMrnT0KEWa_8Uw-bYhCti8envIi3CTp2iW0aFproVvc-vtXc6IQhwWAgKmCCFVUUBqW1XBmPOyjGPhsWztn3Zqk1fDurkZsg3fHsLRFDdsF54e_OpFxZigHm9f3dPDwFFNpRdQ1Zks265cgJbURz5QPArsm0vHC-YRqzSIjhi2wZxv1I_cAQJdIvfiF-3F5K");'>
+<div class="flex w-full items-end justify-between gap-4 p-5">
+<div class="flex flex-col gap-1">
+<p class="text-white text-xl font-bold leading-tight">TAM Expansion 2024-2028</p>
+<p class="text-slate-200 text-sm font-medium">Millions USD</p>
+</div>
+<button class="flex items-center gap-1 px-3 py-1.5 rounded-md bg-white/20 hover:bg-white/30 backdrop-blur-sm text-white text-xs font-semibold transition-colors">
+<i class="ph ph-database text-base"></i>
+                                            View Data
+                                        </button>
+</div>
+</div>
+</div>
+</div>
+<div class="group relative flex items-start gap-4 p-2 -ml-12 hover:bg-slate-50 dark:hover:bg-slate-800/50 rounded-lg transition-colors">
+<div class="opacity-0 group-hover:opacity-100 flex flex-col items-center gap-1 mt-1 cursor-grab text-slate-400 hover:text-primary transition-opacity">
+<i class="ph ph-dots-six-vertical text-xl"></i>
+</div>
+<div class="flex-1 border-l-2 border-transparent group-hover:border-primary pl-4">
+<blockquote class="border-l-4 border-primary pl-4 py-1 my-2">
+<p class="text-lg text-slate-800 dark:text-slate-200 font-medium italic mb-2">"TechCo's proprietary orchestration engine provides a defensible moat that competitors will struggle to replicate within the next 24-36 months."</p>
+<footer class="text-sm text-slate-500 font-medium">— Interview: Former VP of Engineering at Competitor X</footer>
+</blockquote>
+</div>
+</div>
+</div>
+</div>
+</main>
+<aside class="w-80 flex flex-col border-l border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-y-auto">
+<div class="p-4 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center bg-slate-50 dark:bg-slate-800/50">
+<div class="flex items-center gap-2 text-slate-900 dark:text-slate-100">
+<i class="ph ph-chats text-primary text-xl"></i>
+<h3 class="font-bold text-sm">Consultant Review</h3>
+</div>
+<span class="bg-amber-100 text-amber-800 text-xs font-bold px-2 py-0.5 rounded-full">4 Edits</span>
+</div>
+<div class="flex-1 p-4 flex flex-col gap-4 overflow-y-auto">
+<div class="bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-900/50 rounded-lg p-3 shadow-sm relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-amber-500"></div>
+<div class="flex items-start gap-3 mb-2">
+<div class="bg-slate-200 dark:bg-slate-700 rounded-full size-8 flex items-center justify-center text-slate-600 dark:text-slate-300 font-bold text-xs">
+                                MR
+                            </div>
+<div class="flex-1">
+<div class="flex justify-between items-center">
+<h4 class="text-sm font-bold text-slate-900 dark:text-slate-100">Mark Roberts</h4>
+<span class="text-xs text-slate-500">1h ago</span>
+</div>
+<p class="text-xs text-amber-600 dark:text-amber-500 font-medium mb-1">Suggested Edit • Chart Block</p>
+</div>
+</div>
+<p class="text-sm text-slate-700 dark:text-slate-300 mb-3 pl-11">
+                            We should update this chart to include the pessimistic scenario based on the recent interest rate hikes. I've linked the updated model below.
+                        </p>
+<div class="pl-11 flex gap-2">
+<button class="flex-1 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs font-semibold py-1.5 rounded transition-colors">Reject</button>
+<button class="flex-1 bg-primary hover:bg-primary/90 text-white text-xs font-semibold py-1.5 rounded transition-colors">Accept Edit</button>
+</div>
+</div>
+<div class="bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg p-3 shadow-sm opacity-70">
+<div class="flex items-start gap-3 mb-2">
+<div class="bg-emerald-100 dark:bg-emerald-900/30 rounded-full size-8 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
+<i class="ph ph-check text-base"></i>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-center">
+<h4 class="text-sm font-bold text-slate-900 dark:text-slate-100">Sarah Jenkins</h4>
+<span class="text-xs text-slate-500">2h ago</span>
+</div>
+<p class="text-xs text-slate-500 font-medium mb-1">Resolved • Text Block</p>
+</div>
+</div>
+<p class="text-sm text-slate-600 dark:text-slate-400 line-through pl-11">
+                            Check the source link on the TAM figure, it might be outdated.
+                        </p>
+</div>
+</div>
+<div class="p-4 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+<button class="w-full flex cursor-pointer items-center justify-center gap-2 rounded-lg h-10 px-4 border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 text-sm font-bold transition-colors">
+<i class="ph ph-chat-teardrop-text text-lg"></i>
+                        Add General Comment
+                    </button>
+</div>
+</aside>
+</div>
+</div>
+
+</body></html>

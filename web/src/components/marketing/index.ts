@@ -1,0 +1,12 @@
+export { MarketingLayout } from "./MarketingLayout";
+export { MarketingHeader } from "./MarketingHeader";
+export { MarketingFooter } from "./MarketingFooter";
+export { HeroSection } from "./HeroSection";
+export { ValuePillarsSection } from "./ValuePillarsSection";
+export { HowItWorksSection } from "./HowItWorksSection";
+export { UseCasesSection } from "./UseCasesSection";
+export { CTASection } from "./CTASection";
+export { ContactForm } from "./ContactForm";
+export { ScheduleDemoCard } from "./ScheduleDemoCard";
+export { FAQSection } from "./FAQSection";
+export { ContactFooter } from "./ContactFooter";

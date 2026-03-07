@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Marketing Homepage</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<script src="https://unpkg.com/@phosphor-icons/web"></script>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1111d4",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101022",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-slate-800 px-10 py-4 max-w-7xl mx-auto w-full">
+<div class="flex items-center gap-4 text-slate-900 dark:text-slate-100">
+<div class="size-6 text-primary">
+<svg fill="currentColor" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M42.4379 44C42.4379 44 36.0744 33.9038 41.1692 24C46.8624 12.9336 42.2078 4 42.2078 4L7.01134 4C7.01134 4 11.6577 12.932 5.96912 23.9969C0.876273 33.9029 7.27094 44 7.27094 44L42.4379 44Z"></path>
+</svg>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em]">Logo</h2>
+</div>
+<div class="flex flex-1 justify-end gap-8">
+<nav class="hidden md:flex items-center gap-9">
+<a class="text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Services</a>
+<a class="text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Team</a>
+<a class="text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Contact</a>
+</nav>
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center rounded-lg h-10 px-5 bg-primary text-white text-sm font-bold leading-normal transition-opacity hover:opacity-90">
+<span class="truncate">Book Demo</span>
+</button>
+</div>
+</header>
+<main class="flex-1 flex flex-col items-center">
+<section class="w-full max-w-7xl px-4 py-12 md:py-24 flex flex-col items-center text-center">
+<div class="max-w-4xl space-y-6">
+<h1 class="text-4xl md:text-6xl font-black leading-tight tracking-[-0.033em] text-slate-900 dark:text-white">
+                        Institutional-Grade Market Intelligence
+                    </h1>
+<p class="text-lg md:text-xl font-normal leading-relaxed text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
+                        Premium AI market research and commercial due diligence platform for investors and PE firms.
+                    </p>
+<div class="flex flex-wrap gap-4 justify-center pt-4">
+<button class="flex min-w-[120px] cursor-pointer items-center justify-center rounded-lg h-12 px-6 bg-primary text-white text-base font-bold transition-opacity hover:opacity-90">
+                            Get Started
+                        </button>
+<button class="flex min-w-[120px] cursor-pointer items-center justify-center rounded-lg h-12 px-6 bg-slate-200 dark:bg-slate-800 text-slate-900 dark:text-white text-base font-bold transition-colors hover:bg-slate-300 dark:hover:bg-slate-700">
+                            View Platform
+                        </button>
+</div>
+</div>
+</section>
+<section class="w-full bg-white dark:bg-slate-900 py-16 px-4 border-y border-slate-200 dark:border-slate-800">
+<div class="max-w-7xl mx-auto flex flex-col gap-10">
+<div class="flex flex-col gap-4 text-center md:text-left">
+<h2 class="text-3xl md:text-4xl font-black leading-tight tracking-[-0.033em]">Value Pillars</h2>
+<p class="text-base text-slate-600 dark:text-slate-400 max-w-2xl">
+                            Our platform is built on four core principles to ensure the highest quality insights.
+                        </p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="flex flex-col gap-4 p-6 rounded-xl border border-slate-200 dark:border-slate-700 bg-background-light dark:bg-background-dark hover:shadow-lg transition-shadow">
+<i class="ph ph-check-circle text-3xl text-primary"></i>
+<div class="flex flex-col gap-2">
+<h3 class="text-lg font-bold">Accurate</h3>
+<p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Precision data gathering from primary and secondary sources.</p>
+</div>
+</div>
+<div class="flex flex-col gap-4 p-6 rounded-xl border border-slate-200 dark:border-slate-700 bg-background-light dark:bg-background-dark hover:shadow-lg transition-shadow">
+<i class="ph ph-clock text-3xl text-primary"></i>
+<div class="flex flex-col gap-2">
+<h3 class="text-lg font-bold">Fast</h3>
+<p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Rapid turnaround times for time-sensitive deals.</p>
+</div>
+</div>
+<div class="flex flex-col gap-4 p-6 rounded-xl border border-slate-200 dark:border-slate-700 bg-background-light dark:bg-background-dark hover:shadow-lg transition-shadow">
+<i class="ph ph-eye text-3xl text-primary"></i>
+<div class="flex flex-col gap-2">
+<h3 class="text-lg font-bold">Auditable</h3>
+<p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Transparent methodologies and traceable data points.</p>
+</div>
+</div>
+<div class="flex flex-col gap-4 p-6 rounded-xl border border-slate-200 dark:border-slate-700 bg-background-light dark:bg-background-dark hover:shadow-lg transition-shadow">
+<i class="ph ph-arrows-out text-3xl text-primary"></i>
+<div class="flex flex-col gap-2">
+<h3 class="text-lg font-bold">Scalable</h3>
+<p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Flexible solutions tailored to your unique requirements.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="w-full max-w-7xl px-4 py-16">
+<div class="flex flex-col gap-10">
+<div class="flex flex-col gap-4 text-center md:text-left">
+<h2 class="text-3xl md:text-4xl font-black leading-tight tracking-[-0.033em]">How it works</h2>
+</div>
+<div class="max-w-3xl mx-auto md:mx-0 w-full">
+<div class="grid grid-cols-[40px_1fr] gap-x-6 gap-y-0">
+<div class="flex flex-col items-center">
+<div class="w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0 z-10">
+<i class="ph ph-robot text-xl"></i>
+</div>
+<div class="w-[2px] bg-slate-200 dark:bg-slate-700 h-full -my-2"></div>
+</div>
+<div class="pb-10 pt-1 flex flex-col">
+<h3 class="text-xl font-bold mb-1">AI Agents</h3>
+<p class="text-slate-600 dark:text-slate-400">Automated data collection and initial screening across thousands of sources.</p>
+</div>
+<div class="flex flex-col items-center">
+<div class="w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0 z-10">
+<i class="ph ph-users text-xl"></i>
+</div>
+<div class="w-[2px] bg-slate-200 dark:bg-slate-700 h-full -my-2"></div>
+</div>
+<div class="pb-10 pt-1 flex flex-col">
+<h3 class="text-xl font-bold mb-1">Expert Interviews</h3>
+<p class="text-slate-600 dark:text-slate-400">Targeted primary research with industry leaders and subject matter experts.</p>
+</div>
+<div class="flex flex-col items-center">
+<div class="w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0 z-10">
+<i class="ph ph-chart-bar text-xl"></i>
+</div>
+<div class="w-[2px] bg-slate-200 dark:bg-slate-700 h-full -my-2"></div>
+</div>
+<div class="pb-10 pt-1 flex flex-col">
+<h3 class="text-xl font-bold mb-1">Synthesis</h3>
+<p class="text-slate-600 dark:text-slate-400">Advanced data processing to identify patterns, risks, and opportunities.</p>
+</div>
+<div class="flex flex-col items-center">
+<div class="w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0 z-10">
+<i class="ph ph-clipboard-text text-xl"></i>
+</div>
+</div>
+<div class="pt-1 flex flex-col">
+<h3 class="text-xl font-bold mb-1">Consultant Review</h3>
+<p class="text-slate-600 dark:text-slate-400">Rigorous quality assurance and strategic overlay by experienced professionals.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="w-full bg-slate-50 dark:bg-slate-800/50 py-16 px-4">
+<div class="max-w-7xl mx-auto flex flex-col gap-10">
+<h2 class="text-3xl md:text-4xl font-black leading-tight tracking-[-0.033em] text-center">Use Cases</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="bg-white dark:bg-slate-900 rounded-xl p-8 shadow-sm border border-slate-200 dark:border-slate-700">
+<h3 class="text-2xl font-bold mb-4">Private Equity</h3>
+<ul class="space-y-3 text-slate-600 dark:text-slate-400">
+<li class="flex items-start gap-3">
+<i class="ph ph-check text-primary text-xl mt-0.5"></i>
+<span>Commercial due diligence for target acquisitions.</span>
+</li>
+<li class="flex items-start gap-3">
+<i class="ph ph-check text-primary text-xl mt-0.5"></i>
+<span>Market sizing and competitive landscape analysis.</span>
+</li>
+<li class="flex items-start gap-3">
+<i class="ph ph-check text-primary text-xl mt-0.5"></i>
+<span>Portfolio company value creation strategies.</span>
+</li>
+</ul>
+</div>
+<div class="bg-white dark:bg-slate-900 rounded-xl p-8 shadow-sm border border-slate-200 dark:border-slate-700">
+<h3 class="text-2xl font-bold mb-4">Corporates</h3>
+<ul class="space-y-3 text-slate-600 dark:text-slate-400">
+<li class="flex items-start gap-3">
+<i class="ph ph-check text-primary text-xl mt-0.5"></i>
+<span>New market entry feasibility studies.</span>
+</li>
+<li class="flex items-start gap-3">
+<i class="ph ph-check text-primary text-xl mt-0.5"></i>
+<span>Competitor intelligence and benchmarking.</span>
+</li>
+<li class="flex items-start gap-3">
+<i class="ph ph-check text-primary text-xl mt-0.5"></i>
+<span>Trend forecasting and strategic planning.</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="w-full border-t border-slate-200 dark:border-slate-800 py-12 px-10 text-center md:text-left">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="flex items-center gap-4 text-slate-900 dark:text-slate-100">
+<div class="size-6 text-primary grayscale opacity-80">
+<svg fill="currentColor" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M42.4379 44C42.4379 44 36.0744 33.9038 41.1692 24C46.8624 12.9336 42.2078 4 42.2078 4L7.01134 4C7.01134 4 11.6577 12.932 5.96912 23.9969C0.876273 33.9029 7.27094 44 7.27094 44L42.4379 44Z"></path>
+</svg>
+</div>
+<span class="text-sm font-bold">© 2024 MarketIntel. All rights reserved.</span>
+</div>
+<div class="flex gap-6 text-sm text-slate-500 hover:text-slate-900 dark:hover:text-slate-100 transition-colors">
+<a href="#">Privacy Policy</a>
+<a href="#">Terms of Service</a>
+</div>
+</div>
+</footer>
+</div>
+</body></html>

@@ -1,0 +1,262 @@
+// Premium AI Market Research — Prisma schema
+// PostgreSQL; supports Users, Workspaces, Projects, Interviews, Findings, Reports, Sources.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// --- Auth (NextAuth compatible) ---
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at       Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+// --- Core domain ---
+enum Role {
+  admin
+  analyst
+  reviewer
+  client
+}
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String    @unique
+  emailVerified DateTime?
+  image         String?
+  passwordHash  String?   // for credentials provider
+  role          Role      @default(analyst)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  accounts         Account[]
+  sessions         Session[]
+  workspaceMembers WorkspaceMember[]
+  activityLogs     ActivityLog[]
+  comments         Comment[]
+}
+
+model Workspace {
+  id        String   @id @default(cuid())
+  name      String
+  slug      String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  members   WorkspaceMember[]
+  projects  Project[]
+}
+
+model WorkspaceMember {
+  id          String   @id @default(cuid())
+  workspaceId String
+  userId      String
+  role        Role     @default(analyst)
+  createdAt   DateTime @default(now())
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, userId])
+}
+
+enum ProjectStatus {
+  draft
+  in_progress
+  review
+  complete
+}
+
+model Project {
+  id          String        @id @default(cuid())
+  workspaceId String
+  name        String
+  description String?      @db.Text
+  status      ProjectStatus @default(draft)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  workspace          Workspace          @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  researchObjectives ResearchObjective[]
+  interviews         Interview[]
+  findings           Finding[]
+  reports            Report[]
+  activityLogs       ActivityLog[]
+}
+
+model ResearchObjective {
+  id          String   @id @default(cuid())
+  projectId   String
+  title       String
+  description String?  @db.Text
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+}
+
+enum InterviewStatus {
+  scheduled
+  completed
+  transcript_uploaded
+  analysed
+  cancelled
+}
+
+model Interview {
+  id          String          @id @default(cuid())
+  projectId   String
+  title       String
+  interviewee String?
+  date        DateTime?
+  status      InterviewStatus @default(scheduled)
+  notes       String?         @db.Text
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+
+  project     Project     @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  transcripts Transcript[]
+  findings    Finding[]
+}
+
+model Transcript {
+  id          String   @id @default(cuid())
+  interviewId String
+  content     String   @db.Text
+  fileName    String?
+  uploadedAt  DateTime @default(now())
+
+  interview Interview @relation(fields: [interviewId], references: [id], onDelete: Cascade)
+  evidence   Evidence[]
+}
+
+model Finding {
+  id          String   @id @default(cuid())
+  projectId   String
+  interviewId String?  // optional if from secondary source
+  title       String
+  summary     String   @db.Text
+  theme       String?
+  confidence  String?  // e.g. "high", "medium", "low"
+  reviewState String?  // e.g. "draft", "approved", "rejected"
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  project    Project    @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  interview  Interview? @relation(fields: [interviewId], references: [id], onDelete: SetNull)
+  evidence   Evidence[]
+  comments   Comment[]
+}
+
+model Evidence {
+  id          String   @id @default(cuid())
+  findingId   String
+  sourceId    String?
+  transcriptId String?
+  quote       String   @db.Text
+  location    String?  // e.g. "p. 3", "00:12:00"
+  createdAt   DateTime @default(now())
+
+  finding    Finding    @relation(fields: [findingId], references: [id], onDelete: Cascade)
+  source     Source?    @relation(fields: [sourceId], references: [id], onDelete: SetNull)
+  transcript Transcript? @relation(fields: [transcriptId], references: [id], onDelete: SetNull)
+}
+
+model Source {
+  id        String   @id @default(cuid())
+  title     String
+  type      String?  // interview, document, survey, etc.
+  url       String?
+  metadata  String?  @db.Text // JSON
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  evidence Evidence[]
+}
+
+model Report {
+  id        String   @id @default(cuid())
+  projectId String
+  title     String
+  status    String   @default("draft") // draft, final
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  project  Project        @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  sections ReportSection[]
+}
+
+model ReportSection {
+  id       String   @id @default(cuid())
+  reportId String
+  title    String   // e.g. "Market Overview", "Customer Insights"
+  content  String   @db.Text
+  sortOrder Int     @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  report Report @relation(fields: [reportId], references: [id], onDelete: Cascade)
+}
+
+model Comment {
+  id        String   @id @default(cuid())
+  findingId String
+  userId    String
+  body      String   @db.Text
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  finding Finding @relation(fields: [findingId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model ActivityLog {
+  id         String   @id @default(cuid())
+  projectId  String?
+  userId     String
+  action     String
+  entityType String?  // project, interview, report, etc.
+  entityId   String?
+  metadata   String?  @db.Text // JSON
+  createdAt  DateTime @default(now())
+
+  project Project? @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}

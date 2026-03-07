@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#5b2bee",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#0a0910",
+                        "surface-dark": "#151022",
+                        "border-dark": "#2c2839",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #2c2839; border-radius: 10px; }
+        .pulse-ring {
+            box-shadow: 0 0 0 0 rgba(91, 43, 238, 0.7);
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(91, 43, 238, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(91, 43, 238, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(91, 43, 238, 0); }
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased overflow-hidden">
+<div class="relative flex h-screen w-full flex-col bg-background-light dark:bg-background-dark overflow-hidden">
+<!-- Top Navigation Bar -->
+<header class="flex items-center justify-between border-b border-slate-200 dark:border-border-dark px-6 py-3 bg-white/50 dark:bg-surface-dark/50 backdrop-blur-md z-10">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3 text-primary">
+<div class="size-8 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-2xl">auto_awesome</span>
+</div>
+<h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-tight">Aura AI</h2>
+</div>
+<div class="h-6 w-px bg-slate-200 dark:bg-border-dark"></div>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-primary text-sm font-semibold" href="#">Dashboard</a>
+<a class="text-slate-500 dark:text-slate-400 text-sm font-medium hover:text-primary transition-colors" href="#">Research</a>
+<a class="text-slate-500 dark:text-slate-400 text-sm font-medium hover:text-primary transition-colors" href="#">Projects</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg">search</span>
+<input class="bg-slate-100 dark:bg-border-dark border-none rounded-full pl-10 pr-4 py-1.5 text-sm w-64 focus:ring-2 focus:ring-primary/50 transition-all" placeholder="Search workspace..." type="text"/>
+</div>
+<button class="p-2 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-border-dark rounded-full transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border-2 border-white dark:border-surface-dark"></span>
+</button>
+<div class="size-9 rounded-full bg-gradient-to-tr from-primary to-purple-400 p-0.5">
+<div class="w-full h-full rounded-full bg-cover bg-center" data-alt="User avatar profile picture" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCsD03KXAVBR9TIC6OFzXWnK1PSoZFlnDrX9jMo9fuFCfIuaRt0GiEzsurF1uCBJsAjAF6Rq5nZ_E_luVwxYVF5JIWH73o-YGCd6keOPwX4E1o3keS4M3rgmaZVleauh6uX2ZBfrHyGQSbWrZWdWwYtU10RYRrlJsBkX7qBN8SWPChrCaIYuY0OrX6qLEJP3BpeqnByLRiIVWFXudVlbnV3-ypyK5S03USHoYdGAPh87qceM7eVNdOH7OsG1r9aKqV1VMhx2a4safLT')"></div>
+</div>
+</div>
+</header>
+<div class="flex flex-1 overflow-hidden">
+<!-- Sidebar -->
+<aside class="hidden lg:flex w-64 flex-col border-r border-slate-200 dark:border-border-dark bg-white dark:bg-surface-dark/30 p-4 gap-6">
+<div class="space-y-1">
+<p class="px-3 text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-2">Navigation</p>
+<a class="flex items-center gap-3 px-3 py-2 text-primary bg-primary/10 rounded-lg font-medium" href="#">
+<span class="material-symbols-outlined text-xl">home</span>
+<span class="text-sm">Home</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-border-dark rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined text-xl">history</span>
+<span class="text-sm">Research Log</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-border-dark rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined text-xl">database</span>
+<span class="text-sm">Knowledge Base</span>
+</a>
+</div>
+<div class="space-y-1">
+<p class="px-3 text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-2">Projects</p>
+<div class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-border-dark rounded-lg cursor-pointer">
+<span class="w-2 h-2 rounded-full bg-green-500"></span>
+<span class="text-sm">Renewable Energy</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-border-dark rounded-lg cursor-pointer">
+<span class="w-2 h-2 rounded-full bg-blue-500"></span>
+<span class="text-sm">Market Analysis</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col relative bg-background-light dark:bg-background-dark">
+<!-- Header Info -->
+<div class="px-8 py-6 border-b border-slate-200 dark:border-border-dark flex justify-between items-center bg-white dark:bg-background-dark/80 backdrop-blur">
+<div>
+<h1 class="text-2xl font-bold text-slate-900 dark:text-white">Active Research Flow</h1>
+<p class="text-slate-500 dark:text-slate-400 text-sm">Aura is analyzing global energy markets for Q4 2024.</p>
+</div>
+<div class="flex gap-2">
+<button class="flex items-center gap-2 px-4 py-2 border border-slate-200 dark:border-border-dark rounded-lg text-sm font-medium hover:bg-slate-50 dark:hover:bg-border-dark transition-colors">
+<span class="material-symbols-outlined text-lg">share</span>
+                        Share
+                    </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg text-sm font-bold hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-lg">stop_circle</span>
+                        Stop Agent
+                    </button>
+</div>
+</div>
+<!-- Chat/Workflow Scrollable Area -->
+<div class="flex-1 overflow-y-auto p-8 space-y-8 custom-scrollbar">
+<!-- User Message -->
+<div class="flex justify-end gap-4 max-w-4xl ml-auto">
+<div class="bg-primary text-white px-5 py-3 rounded-2xl rounded-tr-none shadow-lg shadow-primary/20">
+<p class="text-sm leading-relaxed">Can you conduct a deep-dive research into the latest market trends for renewable energy, specifically focusing on offshore wind developments in Northern Europe for 2024?</p>
+</div>
+<div class="size-10 rounded-full bg-slate-200 shrink-0 bg-cover bg-center" data-alt="User profile avatar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDb6uFin5lYsAi4mfKdzeo3liBmokQqvIyxvDVB4A1LfqDk7i2DHb5ycZIA7-yRq7Uf7a46AUL13lmOC0aJYYqSiN0GHze0Pxq9hi3kwhBXM1ohrAsOA8aPfBNhcYGOv62R5XrGGcyc0KCcVuVKslY4NBgtNaVFbWWpabtMynqWI6corTSQEu6V-uZsX4MZf1N0fHz_AbCXujS1d9KWsOuPs2nefhBGn9nxjWkRJ2fkzP9F_X4f4zeWSomXteElNcEVhubgZ245diEg')"></div>
+</div>
+<!-- AI Response & Workflow -->
+<div class="flex gap-4 max-w-4xl">
+<div class="size-10 rounded-full bg-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-white">auto_awesome</span>
+</div>
+<div class="flex-1 space-y-6">
+<div class="bg-white dark:bg-surface-dark px-6 py-4 rounded-2xl rounded-tl-none border border-slate-200 dark:border-border-dark shadow-sm">
+<p class="text-slate-800 dark:text-slate-200 text-sm leading-relaxed">
+                                I'm currently conducting a deep-dive research into the latest market trends for offshore wind developments in Northern Europe. I've initiated a multi-step workflow to synthesize technical reports, policy updates, and financial projections.
+                            </p>
+</div>
+<!-- Workflow Card -->
+<div class="bg-white dark:bg-surface-dark rounded-2xl border border-slate-200 dark:border-border-dark overflow-hidden shadow-sm">
+<div class="px-6 py-4 border-b border-slate-200 dark:border-border-dark flex items-center justify-between bg-slate-50/50 dark:bg-white/5">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-xl">account_tree</span>
+<h3 class="font-bold text-slate-900 dark:text-white text-sm">Research Workflow</h3>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-primary/10 text-primary text-[10px] font-bold uppercase tracking-wider">In Progress</span>
+</div>
+<div class="p-6 relative">
+<!-- Vertical Timeline Line -->
+<div class="absolute left-[39px] top-10 bottom-10 w-0.5 bg-slate-100 dark:bg-border-dark"></div>
+<div class="space-y-8 relative">
+<!-- Step 1: Completed -->
+<div class="flex items-start gap-4">
+<div class="relative z-10 flex items-center justify-center size-8 rounded-full bg-green-500 text-white shadow-lg shadow-green-500/20">
+<span class="material-symbols-outlined text-lg">check</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center justify-between">
+<h4 class="text-sm font-semibold text-slate-900 dark:text-white">Understanding Task</h4>
+<span class="text-xs text-slate-400">12s ago</span>
+</div>
+<p class="text-xs text-slate-500 mt-1">Goal: Identify key stakeholders and geographical constraints for Northern European offshore wind.</p>
+</div>
+</div>
+<!-- Step 2: Completed -->
+<div class="flex items-start gap-4">
+<div class="relative z-10 flex items-center justify-center size-8 rounded-full bg-green-500 text-white shadow-lg shadow-green-500/20">
+<span class="material-symbols-outlined text-lg">check</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center justify-between">
+<h4 class="text-sm font-semibold text-slate-900 dark:text-white">Planning</h4>
+<span class="text-xs text-slate-400">8s ago</span>
+</div>
+<p class="text-xs text-slate-500 mt-1">Structured search queries for IRENA, WindEurope, and specialized industry journals.</p>
+</div>
+</div>
+<!-- Step 3: Active -->
+<div class="flex items-start gap-4">
+<div class="relative z-10 flex items-center justify-center size-8 rounded-full bg-primary text-white pulse-ring">
+<span class="material-symbols-outlined text-lg">language</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center justify-between">
+<h4 class="text-sm font-semibold text-primary">Searching Web</h4>
+<span class="flex gap-1">
+<span class="w-1 h-1 bg-primary rounded-full animate-bounce"></span>
+<span class="w-1 h-1 bg-primary rounded-full animate-bounce [animation-delay:-0.15s]"></span>
+<span class="w-1 h-1 bg-primary rounded-full animate-bounce [animation-delay:-0.3s]"></span>
+</span>
+</div>
+<div class="mt-3 bg-slate-50 dark:bg-border-dark/50 rounded-lg p-3 border border-slate-100 dark:border-border-dark">
+<div class="flex items-center gap-2 text-[11px] text-slate-500 mb-2">
+<span class="material-symbols-outlined text-xs">find_in_page</span>
+                                                    Crawling: iea.org/reports/offshore-wind-2024
+                                                </div>
+<div class="w-full bg-slate-200 dark:bg-border-dark rounded-full h-1.5 overflow-hidden">
+<div class="bg-primary h-full w-[65%] rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Step 4: Pending -->
+<div class="flex items-start gap-4 opacity-40">
+<div class="relative z-10 flex items-center justify-center size-8 rounded-full bg-slate-200 dark:bg-border-dark text-slate-500">
+<span class="material-symbols-outlined text-lg">analytics</span>
+</div>
+<div class="flex-1">
+<h4 class="text-sm font-semibold text-slate-900 dark:text-white">Analyzing Data</h4>
+<p class="text-xs text-slate-500 mt-1">Waiting for data collection to finish...</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Polished Composer -->
+<div class="p-6 bg-white dark:bg-background-dark border-t border-slate-200 dark:border-border-dark">
+<div class="max-w-4xl mx-auto">
+<div class="relative group bg-slate-50 dark:bg-surface-dark border border-slate-200 dark:border-border-dark rounded-2xl focus-within:ring-2 focus-within:ring-primary/40 focus-within:border-primary transition-all shadow-sm">
+<textarea class="w-full bg-transparent border-none rounded-2xl py-4 pl-4 pr-32 text-slate-900 dark:text-white placeholder-slate-400 focus:ring-0 resize-none custom-scrollbar" placeholder="Ask Aura to refine research or start a new task..." rows="1"></textarea>
+<div class="absolute right-3 bottom-3 flex items-center gap-2">
+<button class="p-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors">
+<span class="material-symbols-outlined">attach_file</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors">
+<span class="material-symbols-outlined">mic</span>
+</button>
+<button class="size-10 bg-primary text-white rounded-xl flex items-center justify-center shadow-lg shadow-primary/25 hover:scale-105 transition-transform active:scale-95">
+<span class="material-symbols-outlined">send</span>
+</button>
+</div>
+</div>
+<div class="mt-3 flex items-center justify-center gap-6">
+<div class="flex items-center gap-1.5 text-[11px] text-slate-400">
+<span class="material-symbols-outlined text-xs">tips_and_updates</span>
+                            Use / to trigger commands
+                        </div>
+<div class="flex items-center gap-1.5 text-[11px] text-slate-400">
+<span class="material-symbols-outlined text-xs">history_edu</span>
+                            Drafting mode active
+                        </div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+</body></html>

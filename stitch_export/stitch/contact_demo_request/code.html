@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Contact &amp; Demo Request - InsightAI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1111d4",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101022",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-slate-800 px-10 py-4 bg-white dark:bg-slate-900 sticky top-0 z-50">
+<div class="flex items-center gap-4 text-slate-900 dark:text-white">
+<div class="size-6 text-primary">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M4 42.4379C4 42.4379 14.0962 36.0744 24 41.1692C35.0664 46.8624 44 42.2078 44 42.2078L44 7.01134C44 7.01134 35.068 11.6577 24.0031 5.96913C14.0971 0.876274 4 7.27094 4 7.27094L4 42.4379Z" fill="currentColor"></path>
+</svg>
+</div>
+<h2 class="text-xl font-bold leading-tight tracking-[-0.015em]">InsightAI</h2>
+</div>
+<div class="flex flex-1 justify-end gap-8">
+<nav class="hidden md:flex items-center gap-9">
+<a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary text-sm font-medium leading-normal transition-colors" href="#">Platform</a>
+<a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary text-sm font-medium leading-normal transition-colors" href="#">Solutions</a>
+<a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary text-sm font-medium leading-normal transition-colors" href="#">About</a>
+<a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary text-sm font-medium leading-normal transition-colors" href="#">Pricing</a>
+<a class="text-slate-900 dark:text-white text-sm font-bold leading-normal border-b-2 border-primary pb-1" href="#">Contact</a>
+</nav>
+<button class="flex min-w-[120px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-6 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-primary/90 transition-colors">
+<span class="truncate">Get a Demo</span>
+</button>
+</div>
+</header>
+<main class="flex-1 w-full max-w-7xl mx-auto px-6 py-12 flex flex-col lg:flex-row gap-16">
+<!-- Left: Contact Form -->
+<div class="flex-1 flex flex-col gap-8">
+<div class="flex flex-col gap-3">
+<h1 class="text-4xl lg:text-5xl font-extrabold leading-tight tracking-[-0.033em] text-slate-900 dark:text-white">Get in touch</h1>
+<p class="text-slate-600 dark:text-slate-400 text-lg font-normal leading-relaxed max-w-xl">
+                    Request a demo or contact our sales team to see how InsightAI can accelerate your due diligence process.
+                </p>
+</div>
+<form class="flex flex-col gap-6 max-w-md w-full bg-white dark:bg-slate-900 p-8 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800">
+<div class="flex flex-col gap-2">
+<label class="text-slate-900 dark:text-white text-sm font-semibold leading-normal" for="fullName">Full Name</label>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-slate-900 dark:text-white focus:outline-0 focus:ring-1 focus:ring-primary border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 focus:border-primary h-12 placeholder:text-slate-400 p-4 text-sm font-normal leading-normal transition-all" id="fullName" placeholder="Jane Doe" type="text"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-slate-900 dark:text-white text-sm font-semibold leading-normal" for="email">Work Email</label>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-slate-900 dark:text-white focus:outline-0 focus:ring-1 focus:ring-primary border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 focus:border-primary h-12 placeholder:text-slate-400 p-4 text-sm font-normal leading-normal transition-all" id="email" placeholder="jane@firm.com" type="email"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-slate-900 dark:text-white text-sm font-semibold leading-normal" for="firm">Firm</label>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-slate-900 dark:text-white focus:outline-0 focus:ring-1 focus:ring-primary border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 focus:border-primary h-12 placeholder:text-slate-400 p-4 text-sm font-normal leading-normal transition-all" id="firm" placeholder="Enter your firm name" type="text"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-slate-900 dark:text-white text-sm font-semibold leading-normal" for="projectType">Project Type</label>
+<div class="relative">
+<select class="form-select flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-slate-900 dark:text-white focus:outline-0 focus:ring-1 focus:ring-primary border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 focus:border-primary h-12 placeholder:text-slate-400 p-4 text-sm font-normal leading-normal appearance-none transition-all" id="projectType">
+<option disabled="" selected="" value="">Select project type</option>
+<option value="commercial-dd">Commercial Due Diligence</option>
+<option value="market-mapping">Market Mapping</option>
+<option value="competitor-analysis">Competitor Analysis</option>
+<option value="other">Other</option>
+</select>
+<span class="material-symbols-outlined absolute right-4 top-3 text-slate-400 pointer-events-none">expand_more</span>
+</div>
+</div>
+<div class="flex flex-col gap-2 pt-2">
+<button class="flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-6 bg-primary text-white text-base font-bold leading-normal tracking-[0.015em] hover:bg-primary/90 transition-colors shadow-md shadow-primary/20" type="submit">
+                        Submit Request
+                    </button>
+<p class="text-xs text-slate-500 dark:text-slate-400 text-center mt-2">By submitting, you agree to our Terms of Service and Privacy Policy.</p>
+</div>
+</form>
+</div>
+<!-- Right: Calendar Booking -->
+<div class="flex-1 flex flex-col gap-6">
+<div class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 p-8 flex flex-col h-full">
+<div class="flex items-center gap-4 border-b border-slate-200 dark:border-slate-800 pb-6 mb-6">
+<div class="size-16 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-3xl">calendar_month</span>
+</div>
+<div>
+<h3 class="text-xl font-bold text-slate-900 dark:text-white">Schedule a Demo</h3>
+<p class="text-slate-600 dark:text-slate-400 text-sm">30 min video call with a product specialist</p>
+</div>
+</div>
+<!-- Mock Calendar Widget -->
+<div class="flex-1 flex flex-col gap-6">
+<div class="flex justify-between items-center">
+<button class="p-2 text-slate-400 hover:text-primary transition-colors"><span class="material-symbols-outlined">chevron_left</span></button>
+<span class="font-bold text-slate-900 dark:text-white">October 2023</span>
+<button class="p-2 text-slate-400 hover:text-primary transition-colors"><span class="material-symbols-outlined">chevron_right</span></button>
+</div>
+<div class="grid grid-cols-7 gap-2 text-center text-sm mb-2">
+<div class="text-slate-400 font-medium">Su</div>
+<div class="text-slate-400 font-medium">Mo</div>
+<div class="text-slate-400 font-medium">Tu</div>
+<div class="text-slate-400 font-medium">We</div>
+<div class="text-slate-400 font-medium">Th</div>
+<div class="text-slate-400 font-medium">Fr</div>
+<div class="text-slate-400 font-medium">Sa</div>
+</div>
+<div class="grid grid-cols-7 gap-2 text-center text-sm flex-1">
+<!-- Empty slots -->
+<div class="p-2 text-slate-300 dark:text-slate-700">1</div>
+<div class="p-2 text-slate-300 dark:text-slate-700">2</div>
+<!-- Active slots -->
+<button class="p-2 rounded-full hover:bg-primary/10 text-slate-700 dark:text-slate-300 font-medium transition-colors">3</button>
+<button class="p-2 rounded-full hover:bg-primary/10 text-slate-700 dark:text-slate-300 font-medium transition-colors">4</button>
+<button class="p-2 rounded-full hover:bg-primary/10 text-slate-700 dark:text-slate-300 font-medium transition-colors">5</button>
+<button class="p-2 rounded-full bg-primary text-white font-bold shadow-md shadow-primary/30">6</button>
+<button class="p-2 rounded-full hover:bg-primary/10 text-slate-700 dark:text-slate-300 font-medium transition-colors">7</button>
+<button class="p-2 rounded-full hover:bg-primary/10 text-slate-700 dark:text-slate-300 font-medium transition-colors">8</button>
+<button class="p-2 rounded-full hover:bg-primary/10 text-slate-700 dark:text-slate-300 font-medium transition-colors">9</button>
+<button class="p-2 rounded-full hover:bg-primary/10 text-slate-700 dark:text-slate-300 font-medium transition-colors">10</button>
+<button class="p-2 rounded-full hover:bg-primary/10 text-slate-700 dark:text-slate-300 font-medium transition-colors">11</button>
+<button class="p-2 rounded-full hover:bg-primary/10 text-slate-700 dark:text-slate-300 font-medium transition-colors">12</button>
+<button class="p-2 rounded-full hover:bg-primary/10 text-slate-700 dark:text-slate-300 font-medium transition-colors">13</button>
+<button class="p-2 rounded-full hover:bg-primary/10 text-slate-700 dark:text-slate-300 font-medium transition-colors">14</button>
+</div>
+<div class="pt-4 border-t border-slate-200 dark:border-slate-800">
+<p class="text-sm text-slate-600 dark:text-slate-400 mb-3 font-medium">Available Times for Oct 6</p>
+<div class="grid grid-cols-2 gap-3">
+<button class="py-2 px-4 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-sm font-medium hover:border-primary hover:text-primary transition-colors">09:00 AM</button>
+<button class="py-2 px-4 rounded-lg border border-primary bg-primary/5 text-primary text-sm font-bold shadow-sm ring-1 ring-primary transition-colors">09:30 AM</button>
+<button class="py-2 px-4 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-sm font-medium hover:border-primary hover:text-primary transition-colors">10:00 AM</button>
+<button class="py-2 px-4 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-sm font-medium hover:border-primary hover:text-primary transition-colors">11:00 AM</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- FAQ Section -->
+<section class="w-full max-w-4xl mx-auto px-6 py-16">
+<div class="text-center mb-10">
+<h2 class="text-3xl font-bold text-slate-900 dark:text-white mb-4">Frequently Asked Questions</h2>
+<p class="text-slate-600 dark:text-slate-400">Common questions about our platform and process.</p>
+</div>
+<div class="flex flex-col gap-4">
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+<div class="flex justify-between items-center cursor-pointer">
+<h4 class="text-lg font-bold text-slate-900 dark:text-white">What happens during the demo?</h4>
+<span class="material-symbols-outlined text-slate-400">expand_less</span>
+</div>
+<div class="pt-4 mt-4 border-t border-slate-100 dark:border-slate-800">
+<p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                        We'll walk you through a tailored use case based on your typical investment thesis, demonstrate our AI-powered deep research capabilities, and show how we generate comprehensive commercial due diligence reports in days rather than weeks.
+                    </p>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+<div class="flex justify-between items-center cursor-pointer group">
+<h4 class="text-lg font-semibold text-slate-900 dark:text-white group-hover:text-primary transition-colors">Who should attend the demo?</h4>
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors">expand_more</span>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+<div class="flex justify-between items-center cursor-pointer group">
+<h4 class="text-lg font-semibold text-slate-900 dark:text-white group-hover:text-primary transition-colors">Is there a free trial available?</h4>
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors">expand_more</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="mt-auto border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-12 px-10">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start gap-10">
+<div class="flex flex-col gap-4 max-w-xs">
+<div class="flex items-center gap-3 text-slate-900 dark:text-white">
+<div class="size-5 text-primary">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M4 42.4379C4 42.4379 14.0962 36.0744 24 41.1692C35.0664 46.8624 44 42.2078 44 42.2078L44 7.01134C44 7.01134 35.068 11.6577 24.0031 5.96913C14.0971 0.876274 4 7.27094 4 7.27094L4 42.4379Z" fill="currentColor"></path>
+</svg>
+</div>
+<span class="text-lg font-bold">InsightAI</span>
+</div>
+<p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+                    Premium AI market research and commercial due diligence platform for investors and PE firms.
+                </p>
+</div>
+<div class="flex flex-col md:flex-row gap-12 md:gap-24">
+<div class="flex flex-col gap-4">
+<h5 class="font-bold text-slate-900 dark:text-white uppercase tracking-wider text-xs">Contact</h5>
+<div class="flex flex-col gap-2">
+<a class="text-sm text-slate-600 dark:text-slate-400 hover:text-primary transition-colors flex items-center gap-2" href="mailto:sales@insightai.com">
+<span class="material-symbols-outlined text-[18px]">mail</span> sales@insightai.com
+                        </a>
+<a class="text-sm text-slate-600 dark:text-slate-400 hover:text-primary transition-colors flex items-center gap-2" href="tel:+18005550199">
+<span class="material-symbols-outlined text-[18px]">call</span> +1 (800) 555-0199
+                        </a>
+</div>
+</div>
+<div class="flex flex-col gap-4">
+<h5 class="font-bold text-slate-900 dark:text-white uppercase tracking-wider text-xs">Offices</h5>
+<div class="flex flex-col gap-3">
+<div>
+<p class="text-sm font-semibold text-slate-800 dark:text-slate-200">New York</p>
+<p class="text-sm text-slate-500 dark:text-slate-400">100 Wall Street, NY 10005</p>
+</div>
+<div>
+<p class="text-sm font-semibold text-slate-800 dark:text-slate-200">London</p>
+<p class="text-sm text-slate-500 dark:text-slate-400">1 Canada Square, E14 5AB</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="max-w-7xl mx-auto mt-12 pt-8 border-t border-slate-200 dark:border-slate-800 flex justify-between items-center text-xs text-slate-500">
+<p>© 2023 InsightAI Inc. All rights reserved.</p>
+<div class="flex gap-4">
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+</div>
+</div>
+</footer>
+</body></html>

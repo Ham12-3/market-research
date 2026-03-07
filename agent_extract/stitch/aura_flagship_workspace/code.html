@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Aura Workspace Home</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#8B5CF6",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#0B0A0F",
+                        "surface-dark": "#16151A",
+                        "border-dark": "#24222A",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.6rem",
+                        "xl": "1rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0B0A0F;
+        }
+        .glass {
+            background: rgba(22, 21, 26, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .sidebar-item-active {
+            background: rgba(139, 92, 246, 0.1);
+            color: #8B5CF6;
+        }
+        .shimmer {
+            background: linear-gradient(90deg, rgba(139, 92, 246, 0) 0%, rgba(139, 92, 246, 0.05) 50%, rgba(139, 92, 246, 0) 100%);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased overflow-hidden">
+<div class="flex h-screen w-full overflow-hidden">
+<!-- Elegant Left Sidebar -->
+<aside class="w-64 border-r border-border-dark flex flex-col bg-surface-dark/50 shrink-0">
+<div class="p-6 flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-xl">auto_awesome</span>
+</div>
+<h1 class="text-xl font-bold tracking-tight">Aura</h1>
+</div>
+<nav class="flex-1 px-4 space-y-1">
+<div class="flex items-center gap-3 px-3 py-2 rounded-lg sidebar-item-active group cursor-pointer">
+<span class="material-symbols-outlined text-[22px]">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-white/5 transition-all cursor-pointer">
+<span class="material-symbols-outlined text-[22px]">explore</span>
+<span class="text-sm font-medium">Discovery</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-white/5 transition-all cursor-pointer">
+<span class="material-symbols-outlined text-[22px]">folder_open</span>
+<span class="text-sm font-medium">Workspaces</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-white/5 transition-all cursor-pointer">
+<span class="material-symbols-outlined text-[22px]">history</span>
+<span class="text-sm font-medium">History</span>
+</div>
+<div class="pt-8 pb-2 px-3">
+<span class="text-[10px] font-bold uppercase tracking-widest text-slate-500">Active Agents</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-white/5 transition-all cursor-pointer">
+<div class="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]"></div>
+<span class="text-sm font-medium">Market Analyst</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-white/5 transition-all cursor-pointer">
+<div class="w-2 h-2 rounded-full bg-primary shadow-[0_0_8px_rgba(139,92,246,0.5)]"></div>
+<span class="text-sm font-medium">Code Architect</span>
+</div>
+</nav>
+<div class="p-4 border-t border-border-dark space-y-4">
+<div class="flex items-center gap-3 px-3 py-2 text-slate-400 hover:text-slate-100 cursor-pointer">
+<span class="material-symbols-outlined text-[22px]">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</div>
+<div class="flex items-center gap-3 p-2 bg-white/5 rounded-xl">
+<div class="w-8 h-8 rounded-full bg-slate-700" data-alt="User profile avatar portrait" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCAkiJjYJcJnwDxOew3aofFBSiAd2VNjnx_iSpiVdmta014dXcPOIicIWp-cakvNfRaBerHZUVEiBczjjgXBc-8B6Qg_Fcp1Kf3pNWqiNTh4E-lBYQCGP0Jx1LZk1R7r6G2Ake2Rn0sXw45ZN9-_cmzredx_aEALPpNOuR7-EFsXWOF4ynTemA2e_4WcHLFFziwtgVuJfrwAbqHqFrh9hphIekyZU5-w1aQ5MnPBPnfBjQNFG93WRmuCXzeeDvKp1WqRRMZMguLNgpi')"></div>
+<div class="flex-1 overflow-hidden">
+<p class="text-xs font-semibold truncate">Alex Chen</p>
+<p class="text-[10px] text-slate-500 truncate">Pro Account</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Workspace -->
+<main class="flex-1 flex flex-col relative overflow-hidden">
+<!-- Global Header -->
+<header class="h-16 border-b border-border-dark flex items-center justify-between px-8 bg-background-dark/80 backdrop-blur-md z-10">
+<div class="flex items-center gap-2">
+<span class="text-slate-500 text-sm">Workspaces</span>
+<span class="material-symbols-outlined text-slate-600 text-sm">chevron_right</span>
+<span class="text-slate-100 text-sm font-medium">Aura Workspace Home</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-400 hover:text-slate-100 transition-colors">
+<span class="material-symbols-outlined text-[22px]">notifications</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary/90 text-white rounded-lg text-sm font-semibold transition-all shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-sm">add</span>
+                        New Agent
+                    </button>
+</div>
+</header>
+<div class="flex-1 flex overflow-hidden">
+<!-- Central Focus Area -->
+<section class="flex-1 overflow-y-auto px-12 py-12 custom-scrollbar relative">
+<!-- Subtle background light effect -->
+<div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-primary/10 blur-[120px] rounded-full pointer-events-none"></div>
+<div class="max-w-3xl mx-auto space-y-12 relative">
+<!-- Welcome Header -->
+<div class="space-y-2">
+<h2 class="text-4xl font-extrabold tracking-tight text-white">Good morning, Aura.</h2>
+<p class="text-slate-400 text-lg">3 agents are currently optimizing your active workflows.</p>
+</div>
+<!-- Command Bar -->
+<div class="relative group">
+<div class="absolute -inset-1 bg-gradient-to-r from-primary/30 to-blue-500/30 rounded-2xl blur opacity-25 group-focus-within:opacity-100 transition-opacity"></div>
+<div class="relative glass rounded-2xl h-16 flex items-center px-6 gap-4 border-white/10">
+<span class="material-symbols-outlined text-primary text-2xl">search</span>
+<input class="flex-1 bg-transparent border-none focus:ring-0 text-lg placeholder:text-slate-500 text-white" placeholder="Command your agents... (⌘ + K)" type="text"/>
+<div class="flex gap-1">
+<kbd class="px-2 py-1 bg-white/5 border border-white/10 rounded-md text-[10px] text-slate-400">CMD</kbd>
+<kbd class="px-2 py-1 bg-white/5 border border-white/10 rounded-md text-[10px] text-slate-400">K</kbd>
+</div>
+</div>
+</div>
+<!-- Dashboard Cards Grid -->
+<div class="grid grid-cols-2 gap-6">
+<div class="glass p-6 rounded-2xl space-y-4 border-white/5 hover:border-white/10 transition-all cursor-pointer group">
+<div class="flex justify-between items-start">
+<div class="p-3 bg-primary/20 rounded-xl text-primary">
+<span class="material-symbols-outlined">analytics</span>
+</div>
+<span class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Live Report</span>
+</div>
+<div>
+<h3 class="text-lg font-bold">Market Synthesis</h3>
+<p class="text-sm text-slate-400">Aggregate and analyze competitor movements in real-time.</p>
+</div>
+<div class="pt-4 flex items-center gap-2">
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full border-2 border-surface-dark bg-slate-600" data-alt="Mini agent avatar abstract" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBwAmdeFC3ScNyDG805qUSPudNhRi2R1gIys6fSrdBChZXGJYnHyOh8eea4bZfYrRwHu6yxFmo5d1b2IdGgHepAuVOB0tHmKpBEAGSHoWoSJxyIE-8fwvTkDXGBcO7p4Iw4Tr6B4L3BYrqOQS1tdkRiK3dA7VomaZ1nOtiDazxk5iwl3aZrxBqT1kcrfJ9qrK1mS-sEtQlFchSnkgFIdHDFeuzmBdJT_iJdY74d6Ya4wEEIiLIqYS4LiL0ed9wu05xxd_8Dx5cdi7nn')"></div>
+<div class="w-6 h-6 rounded-full border-2 border-surface-dark bg-slate-500" data-alt="Mini agent avatar abstract" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAuh7-zdq_CnCSVqJYB6yv7iB-2VuEnh9rBGkrTEZAR77LpYqVDMLiGenW56t76HBs309FJhfKXc_gxbFXmuK6NYpjYLfC0X-N8NIZDjMIxOVtNyHNZGsCrX-pLTtAEY6uT_yBUwMfVzQABGFqxvv2gmUwlZ8o9Mqeo1Arvq9mVm9HtDrRxTx0V4rFayKjoYySbyO8wy-0N1cISSW0VBSO6xkFJ3ji1NuUamb8Q1ZNReeeze5K-w3vFtypgJ8JWLyM5rSTS_weIgv9g')"></div>
+</div>
+<span class="text-xs text-slate-500">2 agents assigned</span>
+</div>
+</div>
+<div class="glass p-6 rounded-2xl space-y-4 border-white/5 hover:border-white/10 transition-all cursor-pointer group">
+<div class="flex justify-between items-start">
+<div class="p-3 bg-emerald-500/10 rounded-xl text-emerald-500">
+<span class="material-symbols-outlined">auto_fix_high</span>
+</div>
+<span class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Automation</span>
+</div>
+<div>
+<h3 class="text-lg font-bold">Inbound Triage</h3>
+<p class="text-sm text-slate-400">Auto-organize and draft responses for premium leads.</p>
+</div>
+<div class="pt-4 flex items-center justify-between">
+<span class="text-xs font-medium text-emerald-500">Healthy</span>
+<span class="text-xs text-slate-500">Last run 2m ago</span>
+</div>
+</div>
+</div>
+<!-- Project Section -->
+<div class="space-y-6">
+<div class="flex justify-between items-end">
+<h3 class="text-xl font-bold">Recent Projects</h3>
+<a class="text-sm text-primary font-medium hover:underline" href="#">View All</a>
+</div>
+<div class="space-y-3">
+<div class="flex items-center p-4 rounded-xl border border-white/5 hover:bg-white/5 transition-all cursor-pointer">
+<div class="w-10 h-10 rounded-lg bg-slate-800 flex items-center justify-center text-slate-400 mr-4">
+<span class="material-symbols-outlined">description</span>
+</div>
+<div class="flex-1">
+<h4 class="text-sm font-semibold">Q3 Strategic Roadmap</h4>
+<p class="text-xs text-slate-500">Updated by Agent-42 • 1h ago</p>
+</div>
+<div class="flex gap-2">
+<span class="px-2 py-1 rounded bg-white/5 text-[10px] font-medium text-slate-400 uppercase tracking-tighter">Strategic</span>
+</div>
+</div>
+<div class="flex items-center p-4 rounded-xl border border-white/5 hover:bg-white/5 transition-all cursor-pointer">
+<div class="w-10 h-10 rounded-lg bg-slate-800 flex items-center justify-center text-slate-400 mr-4">
+<span class="material-symbols-outlined">data_object</span>
+</div>
+<div class="flex-1">
+<h4 class="text-sm font-semibold">API Performance Audit</h4>
+<p class="text-xs text-slate-500">Completed • Yesterday</p>
+</div>
+<div class="flex gap-2">
+<span class="px-2 py-1 rounded bg-white/5 text-[10px] font-medium text-slate-400 uppercase tracking-tighter">Engineering</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Agent Status Right Panel -->
+<aside class="w-80 border-l border-border-dark bg-surface-dark/30 flex flex-col shrink-0">
+<div class="p-6 border-b border-border-dark flex items-center justify-between">
+<h3 class="font-bold text-sm tracking-tight">Agent Activity</h3>
+<span class="material-symbols-outlined text-slate-500 text-lg">more_horiz</span>
+</div>
+<div class="flex-1 p-6 space-y-8 overflow-y-auto">
+<!-- Agent 1 Status -->
+<div class="space-y-4">
+<div class="flex items-center gap-3">
+<div class="relative">
+<div class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center border border-white/10" data-alt="Neural network visualization icon" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAad1sOwsjq0W3bZmzoqmkNBza8j82hvQ81ZFv2dLhvr95L7-bdUKTMNl8M1s_FGF4kerpIR8z9AnOTTdFvjydQEej1X_AB5MmBbsTV78elHB40cQlAjlCaOQOy07DE6e969bFuDl-yvbq3l2XcmCAH0e-Nv9HZ8CaV2aD4u58W0kzqvcU-2ZxP0_qprcS9ROuRYiYl6lFh6SbtpDxzxZUdv1Uc5Sgvlo8w5cK4QU2Ns3fHeIOyLiUCOHGDgVr3sNytpEfZ_uTaUWJy')"></div>
+<div class="absolute bottom-0 right-0 w-3 h-3 bg-emerald-500 rounded-full border-2 border-surface-dark"></div>
+</div>
+<div>
+<p class="text-sm font-bold">Synthetix v4</p>
+<p class="text-[10px] text-emerald-500 uppercase font-bold tracking-widest">Processing</p>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-[10px] font-bold text-slate-500">
+<span>TASK COMPLETION</span>
+<span>84%</span>
+</div>
+<div class="h-1.5 w-full bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full w-[84%]"></div>
+</div>
+<p class="text-[11px] text-slate-400 leading-relaxed italic">"Filtering through 1.2k data points for competitive pricing insights..."</p>
+</div>
+</div>
+<!-- Agent 2 Status -->
+<div class="space-y-4">
+<div class="flex items-center gap-3">
+<div class="relative opacity-60">
+<div class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center border border-white/10" data-alt="Neural network visualization icon secondary" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD7l86jtR498m1p5kpvLQZekXL96kDzemM1VnoTpoQ87oYeuBfGnyxbaDbRucEH6jykJo2uvFpJDKE_u9aQXVfKyoUTq2OAwKXqfYvI_5TVVFMgDyATRPZ7da9jhNgYam1xx8lunn3Hat6hKvYeqbwdEUma2pO4C4HCZlCvJiuW_xGRx_9dsEx1C-5OI3nB02Zokep10d1WIzs7JPbSXF6dH8deUOMw7xTrGOWxFzTp4C-0oQjbAaDYvg04MJ24aoNz-VUiPejTYxHy')"></div>
+<div class="absolute bottom-0 right-0 w-3 h-3 bg-slate-600 rounded-full border-2 border-surface-dark"></div>
+</div>
+<div>
+<p class="text-sm font-bold text-slate-400">Logos Architect</p>
+<p class="text-[10px] text-slate-600 uppercase font-bold tracking-widest">Idle</p>
+</div>
+</div>
+<div class="bg-white/5 p-3 rounded-xl border border-white/5">
+<p class="text-[11px] text-slate-500">Waiting for next architectural prompt or code review trigger.</p>
+</div>
+</div>
+<!-- Pulse/Feed -->
+<div class="space-y-4 pt-4 border-t border-white/5">
+<h4 class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Pulse Feed</h4>
+<div class="space-y-4">
+<div class="flex gap-3">
+<div class="w-1 bg-primary/30 rounded-full"></div>
+<div class="flex-1">
+<p class="text-[11px] font-medium text-slate-300">Synthetix v4 generated a report.</p>
+<p class="text-[10px] text-slate-600">12m ago</p>
+</div>
+</div>
+<div class="flex gap-3">
+<div class="w-1 bg-white/10 rounded-full"></div>
+<div class="flex-1">
+<p class="text-[11px] font-medium text-slate-300">Auto-Triage successfully moved 14 leads.</p>
+<p class="text-[10px] text-slate-600">45m ago</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="p-6 bg-gradient-to-t from-surface-dark to-transparent">
+<button class="w-full py-3 bg-white/5 hover:bg-white/10 border border-white/5 text-slate-300 rounded-xl text-xs font-bold transition-all">
+                            Open Console
+                        </button>
+</div>
+</aside>
+</div>
+</main>
+</div>
+</body></html>

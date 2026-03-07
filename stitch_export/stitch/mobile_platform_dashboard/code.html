@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mobile: Platform Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="https://unpkg.com/@phosphor-icons/web"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1111d4",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101022",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#1a1a36",
+                        "neutral-100": "#e7e7f3",
+                        "neutral-200": "#cfcfec",
+                        "neutral-500": "#4c4c9a",
+                        "neutral-800": "#19194d",
+                        "neutral-900": "#0d0d1b"
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-neutral-900 dark:text-neutral-100 min-h-screen pb-20">
+<header class="sticky top-0 z-10 bg-surface-light dark:bg-surface-dark border-b border-neutral-100 dark:border-neutral-800 px-4 py-3 shadow-sm">
+<div class="flex items-center justify-between gap-4 mb-3">
+<div class="flex items-center gap-2">
+<i class="ph ph-chart-bar text-primary text-2xl"></i>
+<h1 class="text-lg font-bold tracking-tight">Platform</h1>
+</div>
+<div class="flex items-center gap-3">
+<button class="relative text-neutral-500 dark:text-neutral-200 hover:text-primary transition-colors">
+<i class="ph ph-bell text-xl"></i>
+<span class="absolute top-0 right-0 size-2 bg-red-500 rounded-full border border-surface-light dark:border-surface-dark"></span>
+</button>
+<div class="size-8 rounded-full bg-neutral-200 dark:bg-neutral-800 bg-cover bg-center" data-alt="User profile avatar image" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAfjBfBhg4sy6twDNecPx5LuPsc-ilmqkNnzqDNeZNKuEtJqEPz3u_FXalHv7Ym3U41x10NjYabtIBs3cTABeEG8ydx1n8rCgdePmb0_A3O6OJSKajqgE5nHYX-iIJ9RWqrzZFOKWHzt0ue3gudEhkNUIcgFpvE8elCZ-gqPRu33ObFkgH0zedM8ONMphYrDpBlHApeAbwK9VuAiMa1N4s-6weIB6E8AbiQMZyfRZh-SyXYDHvL4zoBJvQ-M3B9U88z8h6TcycYiHO5");'></div>
+</div>
+</div>
+<label class="flex flex-col w-full h-10">
+<div class="flex w-full h-full bg-neutral-100 dark:bg-neutral-800 rounded-lg overflow-hidden">
+<div class="flex items-center justify-center pl-3 text-neutral-500 dark:text-neutral-200">
+<i class="ph ph-magnifying-glass text-lg"></i>
+</div>
+<input class="form-input flex-1 bg-transparent border-none focus:ring-0 text-sm placeholder:text-neutral-500 dark:placeholder:text-neutral-200 px-3" placeholder="Search projects, insights..." value=""/>
+</div>
+</label>
+</header>
+<main class="p-4 space-y-6">
+<section>
+<h2 class="text-lg font-bold mb-3">Overview</h2>
+<div class="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 [-ms-scrollbar-style:none] [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden">
+<div class="snap-center shrink-0 w-64 bg-surface-light dark:bg-surface-dark p-4 rounded-xl shadow-sm border border-neutral-100 dark:border-neutral-800">
+<div class="flex items-center justify-between mb-2 text-neutral-500 dark:text-neutral-200">
+<span class="text-sm font-medium">Total Investments</span>
+<i class="ph ph-bank text-primary text-xl"></i>
+</div>
+<p class="text-2xl font-bold">$4.5B</p>
+<p class="text-xs text-green-600 dark:text-green-400 mt-1 flex items-center gap-1">
+<i class="ph ph-trend-up text-sm"></i> +2.4% vs last quarter
+                    </p>
+</div>
+<div class="snap-center shrink-0 w-64 bg-surface-light dark:bg-surface-dark p-4 rounded-xl shadow-sm border border-neutral-100 dark:border-neutral-800">
+<div class="flex items-center justify-between mb-2 text-neutral-500 dark:text-neutral-200">
+<span class="text-sm font-medium">Active Deals</span>
+<i class="ph ph-handshake text-primary text-xl"></i>
+</div>
+<p class="text-2xl font-bold">12</p>
+<p class="text-xs text-neutral-500 dark:text-neutral-200 mt-1 flex items-center gap-1">
+                        3 pending review
+                    </p>
+</div>
+<div class="snap-center shrink-0 w-64 bg-surface-light dark:bg-surface-dark p-4 rounded-xl shadow-sm border border-neutral-100 dark:border-neutral-800">
+<div class="flex items-center justify-between mb-2 text-neutral-500 dark:text-neutral-200">
+<span class="text-sm font-medium">Insights Generated</span>
+<i class="ph ph-lightbulb text-primary text-xl"></i>
+</div>
+<p class="text-2xl font-bold">148</p>
+<p class="text-xs text-green-600 dark:text-green-400 mt-1 flex items-center gap-1">
+<i class="ph ph-trend-up text-sm"></i> +15 this week
+                    </p>
+</div>
+</div>
+</section>
+<section>
+<div class="flex items-center justify-between mb-3">
+<h2 class="text-lg font-bold">Active Projects</h2>
+<button class="text-sm font-medium text-primary hover:underline">View All</button>
+</div>
+<div class="space-y-4">
+<div class="bg-surface-light dark:bg-surface-dark rounded-xl shadow-sm border border-neutral-100 dark:border-neutral-800 overflow-hidden flex flex-col">
+<div class="h-24 bg-cover bg-center relative" data-alt="Abstract gradient background for project card" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCUn1v-lbfH0_sfrCYFbnGcLBxaWecJvBuUxmwtojdjB-HSTKIcPOo6jqnXuPmUk4mLr42RPn6zQkigYWO01utJLnzC52uNv_RgxTjsKBUEtnpWeI059UG0N33cKPsTeEvfDtzyyS9z_4_4af4MRqzPBNBdehAVMP35zgbNdET9kffqFvMTHnen9rtLPMAQ6RechgHO9w5rECZF8KK_dOWwV9KytFZpnBdQHGbjF4y2_Skc5wYpJ1ENy5eOHuhg2cWaGMIXRkEAcVpr");'>
+<div class="absolute top-3 right-3 bg-surface-light/90 dark:bg-surface-dark/90 text-xs font-bold px-2 py-1 rounded text-primary flex items-center gap-1">
+<span class="size-2 rounded-full bg-green-500"></span> In Progress
+                        </div>
+</div>
+<div class="p-4">
+<h3 class="font-bold text-base mb-1">Project Alpha Due Diligence</h3>
+<p class="text-sm text-neutral-500 dark:text-neutral-200 mb-3 line-clamp-2">Market analysis and competitor benchmarking for the upcoming SaaS acquisition.</p>
+<div class="flex items-center justify-between">
+<div class="flex -space-x-2">
+<div class="size-6 rounded-full border-2 border-surface-light dark:border-surface-dark bg-neutral-200" data-alt="Team member 1" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAvkeQUBCwt89WbQTEVEEgOjvhxF1UT9pSWF2rbGNTtXphDylDqM_yB1hX59_AUZlQYtDaWv0F2pSghm5ylZfEUpVdGZZ_6rD0Yhj-eJoaFVRAQ8UmR4L0jNMGwjv3ZDMQnMXhJDpIHXbhrFygWKngWJrlat-U8PYcqC-xqTeeNnFi4Eiyj5tQGZyG-Qkh7UN968sMBL-S0jEHBNSQB8-yRIqvBy0jsX74IrDq7iI_bV5_rn0Q3YPToycDneBoC10owUnOuLlEGNcVH");'></div>
+<div class="size-6 rounded-full border-2 border-surface-light dark:border-surface-dark bg-neutral-200" data-alt="Team member 2" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDbCiEufAiz3e9N_3Kpaabf7beMOf9uh0KB3nF2bNMDnmmJJ4LdKxa3IcX_l8xPYh1T0LHKptyjg-qwz7MM-ejUIA6h4_uGQd3sjZSk66UUgh3e9AC3wCLJ9puTZXWoA8ZR4_HLoj2Ej606ZwhgDvrUjNKIuIIpfMjs_JWQUmiDXn3Yqna08AiOZIRPs35XSw0-lf2LzqQgMY1_dS-0GGzXhaWyyVTrPilMO1SZPAWuqKPgogDe4zcGeTVw0BU-QWT3zzr8EhB1g6UM");'></div>
+<div class="size-6 rounded-full border-2 border-surface-light dark:border-surface-dark bg-neutral-100 dark:bg-neutral-800 flex items-center justify-center text-[10px] font-bold text-neutral-500">+2</div>
+</div>
+<span class="text-xs text-neutral-500 dark:text-neutral-200">Due in 5 days</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark rounded-xl shadow-sm border border-neutral-100 dark:border-neutral-800 overflow-hidden flex flex-col">
+<div class="h-24 bg-cover bg-center relative" data-alt="Abstract gradient background for project card" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCAWxrkV1vcX2paew-5UPJjCZJLGGX23USsb7hI0MQdMqMPt8kH8I0nyiTqLOXzTQQCjvI-4L9QZYViSHituevUG7dfGUWY1Lflf9vSP38gtYUWaqMe3dqiq1yoQ7OU4EG9Ubre1SNh7Nr9pERwbb7krx8K-8B9bTX3G9D_v3O1gQnGxFNbQzhi5k2TtGE-pIlEISxsqVCrpcPB9It_uW5eaZfIfUDhoM7UvHVVjaSRBoEq6TStuNRvZD4Ix2B50JvsvWLC14AGviAL");'>
+<div class="absolute top-3 right-3 bg-surface-light/90 dark:bg-surface-dark/90 text-xs font-bold px-2 py-1 rounded text-orange-600 dark:text-orange-400 flex items-center gap-1">
+<span class="size-2 rounded-full bg-orange-500"></span> Review
+                        </div>
+</div>
+<div class="p-4">
+<h3 class="font-bold text-base mb-1">Nexus Market Expansion</h3>
+<p class="text-sm text-neutral-500 dark:text-neutral-200 mb-3 line-clamp-2">Evaluating potential entry strategies for the APAC healthcare sector.</p>
+<div class="flex items-center justify-between">
+<div class="flex -space-x-2">
+<div class="size-6 rounded-full border-2 border-surface-light dark:border-surface-dark bg-neutral-200" data-alt="Team member 3" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAgMSb-TEVlmzWK8GYa7x6WXmVHkZODHdW83LHAQSshBxhFBwUjj4z3Ii8CnJUPxiihQYH_2YG47dkX9ymPMBbXlOCukpTgGp6B733uTAsqv_XcCZ4Z6LNgD1ofTj7tcxNIVyusi33scO-5euWFVJCrPfK2sKqQa0BjdJHYtTEx02owso3z1cIYcCF4XGLdWypNWchAs_E67bHBjGuRlAyGQgw5LxVOZSPGC9E5iYdx9lUxO2BkmVsqa7NxZ9EbIhoT8pXL4X_bLEoe");'></div>
+</div>
+<span class="text-xs text-neutral-500 dark:text-neutral-200">Pending approval</span>
+</div>
+</div>
+</div>
+</div>
+<button class="w-full mt-4 bg-primary text-surface-light py-3 rounded-lg font-bold text-sm flex items-center justify-center gap-2 shadow-sm hover:bg-primary/90 transition-colors">
+<i class="ph ph-plus text-lg"></i> New Project
+            </button>
+</section>
+<section>
+<h2 class="text-lg font-bold mb-3">Recent Activity</h2>
+<div class="bg-surface-light dark:bg-surface-dark rounded-xl shadow-sm border border-neutral-100 dark:border-neutral-800 p-4 space-y-4">
+<div class="flex gap-3">
+<div class="size-8 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0">
+<i class="ph ph-file-text text-sm"></i>
+</div>
+<div>
+<p class="text-sm"><span class="font-medium">Report generated</span> for Project Alpha</p>
+<p class="text-xs text-neutral-500 dark:text-neutral-200 mt-1">2 hours ago</p>
+</div>
+</div>
+<div class="h-px bg-neutral-100 dark:bg-neutral-800"></div>
+<div class="flex gap-3">
+<div class="size-8 rounded-full bg-neutral-200 dark:bg-neutral-800 bg-cover shrink-0" data-alt="Team member avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBM2JyN4xPDxZ8RFIeRGDQ-eOZyd5Ap7ffllzqodMASar7lncp6zaPTXXRWAkeRugfD8mIqbEEbpuGJzcSc6dwh_NKQBFJTAchaB-px5srYzx08EYw4bu9F7duttTUIkfcVRoFuKg1r5lNVMWTT1vZ_nIk30YcqTU_x_PK95PrYdn2cP-RJyu3EHLMUwKD-8jOQE5G7-wgdI9VHEg7kRK-AgH42VcvbPntUhIgCRyHustnSW9LpBVxmPd8852_tI58EYocu5cJQMBhq");'></div>
+<div>
+<p class="text-sm"><span class="font-medium">Sarah J.</span> added comments to Nexus Market Expansion</p>
+<p class="text-xs text-neutral-500 dark:text-neutral-200 mt-1">5 hours ago</p>
+</div>
+</div>
+<div class="h-px bg-neutral-100 dark:bg-neutral-800"></div>
+<div class="flex gap-3">
+<div class="size-8 rounded-full bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 flex items-center justify-center shrink-0">
+<i class="ph ph-check-circle text-sm"></i>
+</div>
+<div>
+<p class="text-sm"><span class="font-medium">Phase 1 completed</span> for Beta Logistics</p>
+<p class="text-xs text-neutral-500 dark:text-neutral-200 mt-1">1 day ago</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<nav class="fixed bottom-0 left-0 right-0 bg-surface-light dark:bg-surface-dark border-t border-neutral-100 dark:border-neutral-800 pb-safe shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)]">
+<div class="flex justify-around items-center h-16">
+<button class="flex flex-col items-center justify-center w-full text-primary">
+<i class="ph-fill ph-house text-2xl mb-1"></i>
+<span class="text-[10px] font-medium">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center w-full text-neutral-500 dark:text-neutral-200 hover:text-primary transition-colors">
+<i class="ph ph-folder text-2xl mb-1"></i>
+<span class="text-[10px] font-medium">Projects</span>
+</button>
+<button class="flex flex-col items-center justify-center w-full text-neutral-500 dark:text-neutral-200 hover:text-primary transition-colors">
+<i class="ph ph-chart-pie text-2xl mb-1"></i>
+<span class="text-[10px] font-medium">Insights</span>
+</button>
+<button class="flex flex-col items-center justify-center w-full text-neutral-500 dark:text-neutral-200 hover:text-primary transition-colors">
+<i class="ph ph-gear text-2xl mb-1"></i>
+<span class="text-[10px] font-medium">Settings</span>
+</button>
+</div>
+</nav>
+</body></html>
